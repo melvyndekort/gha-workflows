@@ -21,6 +21,10 @@ on:
         description: GitHub Environment gating the apply
         type: string
         default: ""
+      apply-args:
+        description: Extra arguments appended to terraform apply (e.g. -refresh=false, as a temporary workaround for a provider bug)
+        type: string
+        default: ""
     secrets:
       role-arn:
         description: ARN of the apply role (AWS_ROLE_ARN)
@@ -56,4 +60,4 @@ jobs:
         run: terraform init -input=false
 
       - name: Terraform Apply
-        run: terraform apply -auto-approve -input=false
+        run: terraform apply -auto-approve -input=false ${{ inputs.apply-args }}
